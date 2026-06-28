@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Formulaire Produit</title>
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+</head>
+<body>
+<nav class="navbar navbar-dark bg-dark">
+    <div class="container">
+        <a class="navbar-brand" th:href="@{/products}">🛒 Gestion Produits</a>
+    </div>
+</nav>
+<div class="container mt-4">
+    <div class="card p-4 shadow" style="max-width: 500px; margin: auto">
+        <h3 class="mb-3">Formulaire Produit</h3>
+        <form th:action="@{/saveProduct}" th:object="${product}" method="post">
+            <input type="hidden" th:field="*{id}">
+
+            <div class="mb-3">
+                <label class="form-label">Nom</label>
+                <input type="text" th:field="*{name}" class="form-control">
+                <span th:errors="*{name}" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Prix</label>
+                <input type="number" step="0.01" th:field="*{price}" class="form-control">
+                <span th:errors="*{price}" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Quantité</label>
+                <input type="number" th:field="*{quantity}" class="form-control">
+                <span th:errors="*{quantity}" class="text-danger"></span>
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100">💾 Enregistrer</button>
+            <a th:href="@{/products}" class="btn btn-secondary w-100 mt-2">Annuler</a>
+        </form>
+    </div>
+</div>
+</body>
+</html>
